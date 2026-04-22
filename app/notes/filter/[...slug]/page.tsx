@@ -6,16 +6,14 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { usePathname } from 'next/navigation';
-
 interface Props {
-  params: Promise<{ slug: string[] }>;
+  params: { slug?: string[] };
 }
 
 export default async function NotesPage({ params }: Props) {
   const queryClient = new QueryClient();
 
-  const { slug } = await params;
+  const { slug } = params;
   const rawTag = slug?.[0];
   const tag = rawTag === "all" ? undefined : rawTag;
   await queryClient.prefetchQuery({
@@ -31,7 +29,7 @@ export default async function NotesPage({ params }: Props) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug } = params;
   const rawTag = slug?.[0];
   const tag = rawTag === "all" ? undefined : rawTag;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
