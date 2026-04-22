@@ -7,7 +7,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 interface Props {
-  params: { slug?: string[] };
+  params: { slug: string[] };
 }
 
 export default async function NotesPage({ params }: Props) {
